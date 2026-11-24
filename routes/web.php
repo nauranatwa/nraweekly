@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BeritaController;
+use App\Http\Controllers\MahasiswaController;
 
 Route::get('/', function () {
     return view('home', [
@@ -29,3 +30,5 @@ Route::get('/contact', function () {
         "title" => "Contact"
     ]);
 });
+
+Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa');
