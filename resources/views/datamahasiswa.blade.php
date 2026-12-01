@@ -2,9 +2,13 @@
 
 @section('content')
 
-    <div class="container text-center mt-4 mb-4">
-        <h3>Data Mahasiswa</h3>
-        <button type="button" class="btn-solid theme-success">Tambah +</button>
+    <div class="container mt-4 mb-4">
+        <h3 class="text-center">Data Mahasiswa</h3>
+        <div class="text-start">
+            <a href="{{ route('tambahmahasiswa') }}" class="btn btn-success">
+                Tambah +
+            </a>
+        </div>
     </div>
 
     <div>
