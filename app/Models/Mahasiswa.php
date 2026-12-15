@@ -7,9 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class Mahasiswa extends Model
 {
-    public static function index()
-    {
         use HasFactory;
-        protected $guarded = {};
-    }
+        protected $guarded = [];
 }

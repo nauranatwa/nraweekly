@@ -21,7 +21,44 @@ class MahasiswaController extends Controller
 
     public function insertmahasiswa(Request $request)
     {
-        Mahasiswa::create($request->all());
-        return redirect()->route('mahasiswa')->with('success', 'Data Berhasil Ditambahkan');
+    Mahasiswa::create([
+        'nama' => $request->nama,
+        'nim' => $request->nim,
+        'prodi' => $request->prodi,
+        'email' => $request->email,
+        'nohp' => $request->nohp,
+        'foto' => null,
+    ]);
+
+    return redirect()->route('mahasiswa')
+        ->with('success', 'Data Berhasil Ditambahkan');
+    }
+
+    public function getMahasiswa($id)
+    {
+        $data = Mahasiswa::findOrFail($id);
+
+        return view('tambahmahasiswa', compact('data'));
+    }
+
+    public function updateMahasiswa(Request $request, $id)
+    {
+        $data = Mahasiswa::findOrFail($id);
+
+        $data->update($request->only([
+            'nama', 'nim', 'prodi', 'email', 'nohp'
+        ]));
+
+        return redirect()->route('mahasiswa')
+            ->with('success', 'Data Berhasil Diupdate');
+    }
+
+    public function hapusmahasiswa($id)
+    {
+        $data = Mahasiswa::findOrFail($id);
+        $data->delete();
+
+        return redirect()->route('mahasiswa')
+            ->with('success', 'Data Berhasil Dihapus');
     }
 }

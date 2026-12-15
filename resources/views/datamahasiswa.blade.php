@@ -20,30 +20,40 @@
                     <th>NIM</th>
                     <th>Program Studi</th>
                     <th>Email</th>
-                    <th>Foto</th>
+                    <th>No HP</th>
                     <th>Aksi</th>
                 </tr>
             </thead>
 
-            <tbody>
-                <?php $no = 1 ?>
+            <tbody class="text-center">
+                @php $no = 1; @endphp
                 @foreach ($datas as $data)
+                    <tr>
+                        <th>{{ $no++ }}</th>
+                        <td>{{ $data->nama }}</td>
+                        <td>{{ $data->nim }}</td>
+                        <td>{{ $data->prodi }}</td>
+                        <td>{{ $data->email }}</td>
+                        <td>{{ $data->nohp }}</td>
+                        <td>
+                            <a href="{{ route('tampildata', $data->id) }}"
+                            class="btn btn-primary btn-sm">
+                                Edit
+                            </a>
 
-                <tr>
-                    <th>{{ $data->no }}</th>
-                    <td>{{ $data->nama }}</td>
-                    <td>{{ $data->nim }}</td>
-                    <td>{{ $data->prodi }}</td>
-                    <td>{{ $data->email }}</td>
-                    <td>{{ $data->nohp }}</td>
-                    <td>{{ $data->foto }}</td>
-                    <td>
-                        <button type="button" class="btn-solid theme-primary">Primary</button>
-                        <button type="button" class="btn-solid theme-danger">Danger</button>
-                    </td>
-                </tr>
+                            <form action="{{ route('hapusmahasiswa', $data->id) }}"
+                                method="POST" style="display:inline;">
+                                @csrf
+                                @method('DELETE')
 
-                @endforeach ($datas as $data)
+                                <button type="submit" class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Yakin ingin menghapus data?')">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                @endforeach
             </tbody>
         </table>
     </div>

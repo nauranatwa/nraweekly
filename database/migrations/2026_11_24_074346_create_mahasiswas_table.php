@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('prodi');
             $table->string('email')->unique();
             $table->bigInteger('nohp');
-            $table->string('foto');
+            $table->string('foto')->nullable();
             $table->timestamps();
         });
     }
